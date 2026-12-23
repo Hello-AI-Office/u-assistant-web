@@ -31,7 +31,7 @@
       urlMeta.setAttribute('content', pageUrl);
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=m113" />
+  <link rel="stylesheet" href="css/style.css?v=m114" />
 </head>
 <body>
   <div class="bg-mesh" aria-hidden="true"></div>
@@ -357,10 +357,6 @@
                 <p class="skill__q">群消息太多，谁活跃、谁退群、待办对不上？</p>
                 <p class="skill__a">我能解决翻聊天记录才能看清群况的难题。选好已授权的群和日期，就能看群报、查成员动态、提取展业和订单数据，不用再一条条人工统计。</p>
               </div>
-              <p class="skill__price">
-                <button type="button" class="skill__price-btn" id="qunPriceBtn">查看价格</button>
-                <span>1 个群起 · ¥58 / 月</span>
-              </p>
             </div>
           </li>
         </ol>
@@ -438,35 +434,6 @@
       <img class="code-img" alt="" width="168" height="168">
       <p class="code-hint">微信扫一扫，进入小程序</p>
       <p class="code-pending" hidden>敬请期待</p>
-    </div>
-  </div>
-
-  <div class="code-mask price-mask" id="priceMask" hidden>
-    <div class="price-dialog" role="dialog" aria-modal="true" aria-labelledby="priceTitle">
-      <button type="button" class="code-close" aria-label="关闭">×</button>
-      <h2 class="price-dialog__title" id="priceTitle">按群计价</h2>
-      <p class="price-dialog__lead">起订 1 个群，价格按单个群计算</p>
-      <div class="price-plans">
-        <article class="price-plan">
-          <p class="price-plan__term">1 个月</p>
-          <p class="price-plan__amount"><span>¥</span>58</p>
-          <p class="price-plan__unit">每群</p>
-          <p class="price-plan__note">按月开通</p>
-        </article>
-        <article class="price-plan">
-          <p class="price-plan__term">3 个月</p>
-          <p class="price-plan__amount"><span>¥</span>158</p>
-          <p class="price-plan__unit">每群</p>
-          <p class="price-plan__note">约 ¥53 / 月</p>
-        </article>
-        <article class="price-plan">
-          <p class="price-plan__term">12 个月</p>
-          <p class="price-plan__amount"><span>¥</span>598</p>
-          <p class="price-plan__unit">每群</p>
-          <p class="price-plan__note">约 ¥50 / 月</p>
-        </article>
-      </div>
-      <p class="price-dialog__note">多个群按群数合计。以上为当前展示价，实际开通以运营确认为准。</p>
     </div>
   </div>
 
@@ -661,30 +628,6 @@
           mask.hidden = false;
           document.body.classList.add('share-open');
         });
-      });
-
-      mask.addEventListener('click', function (event) {
-        if (event.target === mask || event.target.closest('.code-close')) close();
-      });
-
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && !mask.hidden) close();
-      });
-    })();
-
-    (function () {
-      var mask = document.getElementById('priceMask');
-      var openBtn = document.getElementById('qunPriceBtn');
-      if (!mask || !openBtn) return;
-
-      function close() {
-        mask.hidden = true;
-        document.body.classList.remove('share-open');
-      }
-
-      openBtn.addEventListener('click', function () {
-        mask.hidden = false;
-        document.body.classList.add('share-open');
       });
 
       mask.addEventListener('click', function (event) {
