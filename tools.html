@@ -31,7 +31,7 @@
       urlMeta.setAttribute('content', pageUrl);
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=m100" />
+  <link rel="stylesheet" href="css/style.css?v=m113" />
 </head>
 <body>
   <div class="bg-mesh" aria-hidden="true"></div>
@@ -141,7 +141,7 @@
               </svg>
               <span class="brand-char">圈</span>
             </a>
-            <a class="orbit__node orbit__node--chu" href="#chu" aria-label="触，AI提示词">
+            <a class="orbit__node orbit__node--chu" href="#chu" aria-label="触，AI提示词 / U群助">
               <svg class="orbit__ico" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="currentColor" d="M10.1 2.4a1.45 1.45 0 0 0-1.45 1.45v5.6l-.85-.62a1.5 1.5 0 0 0-2.1 2.14l3.7 4.15c.28.3.43.7.43 1.12v1.7a1.65 1.65 0 0 0 1.65 1.65h.7a3.3 3.3 0 0 0 3.15-2.28l1.15-3.5a1.55 1.55 0 0 0-1.48-2.05h-.72V6.15a1.45 1.45 0 0 0-2.9 0v3.55h-.7V3.85A1.45 1.45 0 0 0 10.1 2.4z"/>
               </svg>
@@ -305,8 +305,8 @@
               </div>
             </div>
           </li>
-          <li class="skill skill--chu" id="chu">
-            <div class="skill__main">
+          <li class="skill skill--chu skill--pair" id="chu">
+            <div class="skill__part">
               <h2 class="skill__head">
                 <span class="skill__name">AI提示词</span>
                 <span class="skill__tag">公域转私域新媒体助手</span>
@@ -331,6 +331,36 @@
                 <p class="skill__q">有想用短视频触达客户、提示词不会写？</p>
                 <p class="skill__a">我能解决人物和场景对不上、做一条要来回试的难题。选图、填口播、一键出提示词，可直接复制到即梦使用，同一人物还可直接续写。</p>
               </div>
+            </div>
+            <div class="skill__part" id="qun">
+              <h2 class="skill__head">
+                <span class="skill__name">U群助</span>
+                <span class="skill__tag">团队群聊运营助手</span>
+                <div class="skill__actions">
+                <button type="button" class="skill__go" data-code="static/ma1.jpg" data-title="U群助">
+                  <svg class="skill__go-ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3.5" y="3.5" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <rect x="13.5" y="3.5" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <rect x="3.5" y="13.5" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <path fill="currentColor" d="M14 14h2.4v2.4H14zm4.2 0H20.6v2.4h-2.4zM14 18.2h2.4V20.6H14zm4.2 0h2.4v2.4h-2.4z"/>
+                  </svg>
+                  <span>扫码体验</span>
+                  <svg class="skill__go-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 16 12l-7 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="skill__video" data-pending="1" data-title="U群助">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 7.6v8.8l7.2-4.4-7.2-4.4z" fill="currentColor"/></svg>
+                  <span>视频</span>
+                </button>
+                </div>
+              </h2>
+              <div class="skill__qa">
+                <p class="skill__q">群消息太多，谁活跃、谁退群、待办对不上？</p>
+                <p class="skill__a">我能解决翻聊天记录才能看清群况的难题。选好已授权的群和日期，就能看群报、查成员动态、提取展业和订单数据，不用再一条条人工统计。</p>
+              </div>
+              <p class="skill__price">
+                <button type="button" class="skill__price-btn" id="qunPriceBtn">查看价格</button>
+                <span>1 个群起 · ¥58 / 月</span>
+              </p>
             </div>
           </li>
         </ol>
@@ -407,6 +437,36 @@
       <p class="code-title" id="codeTitle"></p>
       <img class="code-img" alt="" width="168" height="168">
       <p class="code-hint">微信扫一扫，进入小程序</p>
+      <p class="code-pending" hidden>敬请期待</p>
+    </div>
+  </div>
+
+  <div class="code-mask price-mask" id="priceMask" hidden>
+    <div class="price-dialog" role="dialog" aria-modal="true" aria-labelledby="priceTitle">
+      <button type="button" class="code-close" aria-label="关闭">×</button>
+      <h2 class="price-dialog__title" id="priceTitle">按群计价</h2>
+      <p class="price-dialog__lead">起订 1 个群，价格按单个群计算</p>
+      <div class="price-plans">
+        <article class="price-plan">
+          <p class="price-plan__term">1 个月</p>
+          <p class="price-plan__amount"><span>¥</span>58</p>
+          <p class="price-plan__unit">每群</p>
+          <p class="price-plan__note">按月开通</p>
+        </article>
+        <article class="price-plan">
+          <p class="price-plan__term">3 个月</p>
+          <p class="price-plan__amount"><span>¥</span>158</p>
+          <p class="price-plan__unit">每群</p>
+          <p class="price-plan__note">约 ¥53 / 月</p>
+        </article>
+        <article class="price-plan">
+          <p class="price-plan__term">12 个月</p>
+          <p class="price-plan__amount"><span>¥</span>598</p>
+          <p class="price-plan__unit">每群</p>
+          <p class="price-plan__note">约 ¥50 / 月</p>
+        </article>
+      </div>
+      <p class="price-dialog__note">多个群按群数合计。以上为当前展示价，实际开通以运营确认为准。</p>
     </div>
   </div>
 
@@ -415,7 +475,7 @@
       <button type="button" class="code-close" aria-label="关闭">×</button>
       <p class="code-title" id="videoTitle"></p>
       <video class="video-player" controls playsinline preload="metadata"></video>
-      <p class="video-pending" hidden>介绍视频正在准备，随后上线。</p>
+      <p class="video-pending" hidden>敬请期待</p>
     </div>
   </div>
 
@@ -572,21 +632,59 @@
       if (!mask) return;
       var img = mask.querySelector('.code-img');
       var title = mask.querySelector('.code-title');
+      var hint = mask.querySelector('.code-hint');
+      var pending = mask.querySelector('.code-pending');
 
       function close() {
         mask.hidden = true;
         document.body.classList.remove('share-open');
       }
 
-      document.querySelectorAll('.skill__go[data-code]').forEach(function (btn) {
+      document.querySelectorAll('.skill__go[data-code], .skill__go[data-pending]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var name = btn.getAttribute('data-title') || '';
-          img.src = btn.getAttribute('data-code');
-          img.alt = name + '小程序码';
+          var src = btn.getAttribute('data-code');
           title.textContent = name;
+          if (src) {
+            img.hidden = false;
+            hint.hidden = false;
+            pending.hidden = true;
+            img.src = src;
+            img.alt = name + '小程序码';
+          } else {
+            img.hidden = true;
+            hint.hidden = true;
+            pending.hidden = false;
+            img.removeAttribute('src');
+            img.alt = '';
+          }
           mask.hidden = false;
           document.body.classList.add('share-open');
         });
+      });
+
+      mask.addEventListener('click', function (event) {
+        if (event.target === mask || event.target.closest('.code-close')) close();
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !mask.hidden) close();
+      });
+    })();
+
+    (function () {
+      var mask = document.getElementById('priceMask');
+      var openBtn = document.getElementById('qunPriceBtn');
+      if (!mask || !openBtn) return;
+
+      function close() {
+        mask.hidden = true;
+        document.body.classList.remove('share-open');
+      }
+
+      openBtn.addEventListener('click', function () {
+        mask.hidden = false;
+        document.body.classList.add('share-open');
       });
 
       mask.addEventListener('click', function (event) {
